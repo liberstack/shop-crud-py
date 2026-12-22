@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <form id="login">
+    <h1>Pedidos</h1>
+    <label>Token de acesso <input name="token" type="password" required autofocus autocomplete="off"></label>
+    <p class="dica">Projeto demonstrativo. A senha é <strong>admin</strong>.</p>
+    <p id="erro-login" role="alert"></p>
+    <button class="primario">Entrar</button>
+  </form>
+  <div id="app" hidden>
+  <header>
+    <h1>Pedidos</h1>
+    <div class="acoes">
+      <button type="button" id="exportar" class="primario">Exportar relatório</button>
+      <button type="button" id="sair">Sair</button>
+    </div>
+  </header>
+  <p id="aviso" role="status"></p>
+  <main>
+    <form id="form">
+      <h2 id="titulo">Novo pedido</h2>
+      <input type="hidden" name="id">
+      <label>Nome do cliente <input name="cliente" required autocomplete="off"></label>
+      <div id="itens"></div>
+      <button type="button" id="adicionar">Adicionar produto</button>
+      <p class="total">Total <output id="total"></output></p>
+      <div class="acoes">
+        <button class="primario">Salvar pedido</button>
+        <button type="reset">Limpar</button>
+      </div>
+    </form>
+    <section>
+      <table>
+        <thead><tr><th>Nº</th><th>Cliente</th><th>Produtos</th><th class="valor">Total</th><th></th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+      <p id="vazio" hidden>Nenhum pedido ainda. Preencha o formulário e salve o primeiro.</p>
+    </section>
+  </main>
+  </div>
+  <template id="modelo-item">
+    <div class="item">
+      <label class="produto">Produto <input class="nome" required autocomplete="off"></label>
+      <label>Qtd. <input class="qtd" type="number" min="1" step="1" value="1" required></label>
+      <label>Preço unit. (R$) <input class="preco" type="number" min="0" step="0.01" required></label>
+      <button type="button" class="remover" aria-label="Remover produto" title="Remover produto">×</button>
+    </div>
+  </template>
+  <script src="static/main.js"></script>
+</body>
+</html>
